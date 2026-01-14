@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Avin ❤️</title>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Dancing Script', cursive; /* Romantic cursive font */
+  overflow: hidden;
+  text-align: center;
+  background: #fff;
+}
+
+/* Lock screen */
+#lockScreen {
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background:#ffccdd;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+
+#passwordInput {
+  padding:10px 15px;
+  font-size:1.3em;
+  border-radius:10px;
+  border:none;
+  margin-top:15px;
+}
+
+#submitPassword {
+  padding:10px 20px;
+  font-size:1.3em;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  cursor:pointer;
+  background:#ff66aa;
+  color:white;
+}
+
+#error { color:red; display:none; margin-top:10px; font-weight:bold; }
+
+/* Main container */
+.container {
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  background: url('background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  text-align:center;
+  padding:20px;
+  color: red; /* All text red */
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.3); /* Soft shadow for elegance */
+}
+
+.tap-button {
+  padding:15px 25px;
+  margin:10px;
+  font-size:1.3em;
+  border:none;
+  border-radius:15px;
+  background:#ff99cc;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 4px 6px rgba(0,0,0,0.3);
+  font-family: 'Dancing Script', cursive;
+}
+
+.tap-button:hover {
+  background:#ff4d94;
+}
+
+.photo {
+  display:none;
+  width:300px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 0 20px #ff99cc;
+}
+
+.message {
+  font-size:1.5em;
+  margin:12px 0;
+  opacity:0;
+  color: red; /* Messages red */
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+
+/* Floating hearts animation */
+.heart {
+  position:fixed;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(45deg);
+  z-index:500;
+  pointer-events:none;
+}
+
+.heart::before,
+.heart::after {
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+}
+.heart::before {top:-10px;}
+.heart::after {left:-10px;}
+</style>
+</head>
+<body>
+
+<!-- Password Lock -->
+<div id="lockScreen">
+  <h2 style="color:red; font-size:2em;">Enter Password 💕</h2>
+  <input type="password" id="passwordInput" placeholder="Password">
+  <button id="submitPassword">Unlock 🔓</button>
+  <p id="error">Wrong Password 😢</p>
+</div>
+
+<!-- Main Container -->
+<div class="container" id="mainContainer">
+  <!-- Soft romantic music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="tap-button" id="tapBtn">Tap me ❤️</button>
+  <img src="her-photo.jpg" class="photo" id="photo">
+  <div id="messages"></div>
+
+  <!-- Love question -->
+  <div id="loveQuestion" style="display:none; margin-top:20px;">
+    <h2 style="color:red;">Do you love me? 💕</h2>
+    <button onclick="loveAnswer('yes')" style="font-family:'Dancing Script', cursive; font-size:1.3em; color:red;">Yes 😘</button>
+    <button onclick="loveAnswer('no')" style="font-family:'Dancing Script', cursive; font-size:1.3em; color:red;">No 😅</button>
+  </div>
+</div>
+
+<script>
+// Password
+const correctPassword = "my lil princess avin";
+const lockScreen = document.getElementById('lockScreen');
+const submitPassword = document.getElementById('submitPassword');
+const error = document.getElementById('error');
+const container = document.getElementById('mainContainer');
+const music = document.getElementById('bgMusic');
+
+submitPassword.onclick = function() {
+  const input = document.getElementById('passwordInput').value;
+  if(input === correctPassword){
+    lockScreen.style.display = 'none';
+    container.style.display = 'flex';
+    music.play(); // start music
+    startFloatingHearts(); // start floating hearts immediately
+  } else {
+    error.style.display = 'block';
+  }
+}
+
+// Messages
+const messages = [
+  "I love u a lot my baby girl 💕 💕 💕",
+  "I hope u always stay smiling 😁",
+  "Everything u r facing will disappear and u will be fine 😘",
+  "My love, I hope u always stay true to yourself and become stronger than ever 😁",
+  "I want u to be happy and healthy",
+  "I don't care about others, I want u and I see u as my world, u r my lovely lil angel 😇",
+  "In my eyes u r worthy, u deserve the world",
+  "I wish u achieve everything u ever desired",
+  "And work hard, don't forget we have date and we gonna go see ballerina right",
+  "So stay strong my baby girl",
+  "I LOVE U SOOOOOOOOO MUCH 🥰🥰"
+];
+
+let msgIndex = 0;
+
+// Show messages after Tap Me
+document.getElementById('tapBtn').onclick = function(){
+  this.style.display = 'none';
+  document.getElementById('photo').style.display = 'block';
+  const containerDiv = document.getElementById('messages');
+
+  function showNext(){
+    if(msgIndex < messages.length){
+      const msgDiv = document.createElement('div');
+      msgDiv.className='message';
+      containerDiv.appendChild(msgDiv);
+      let charIndex = 0;
+      function typeWriter(){
+        if(charIndex < messages[msgIndex].length){
+          msgDiv.textContent += messages[msgIndex][charIndex];
+          charIndex++;
+          msgDiv.style.opacity = 1;
+          setTimeout(typeWriter,50);
+        } else {
+          msgIndex++;
+          setTimeout(showNext,500);
+        }
+      }
+      typeWriter();
+    } else {
+      document.getElementById('loveQuestion').style.display='block';
+    }
+  }
+  showNext();
+}
+
+// Floating hearts continuously
+function startFloatingHearts(){
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.top = '-50px';
+    heart.style.width = heart.style.height = (10 + Math.random()*20)+'px';
+    heart.style.background = `hsl(${Math.random()*360}, 100%, 50%)`; // Red tones
+    heart.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(heart);
+
+    let top = -50;
+    const fall = setInterval(() => {
+      if(top > window.innerHeight){
+        heart.remove();
+        clearInterval(fall);
+      } else {
+        top += 2 + Math.random()*3; // random speed
+        heart.style.top = top + 'px';
+      }
+    }, 20);
+  }, 400);
+}
+
+// Love answer
+function loveAnswer(ans){
+  if(ans==='yes'){
+    alert("I love u too, idiot 😘❤️");
+  } else {
+    alert("Haha, still I love u 😌💖");
+  }
+}
+</script>
+</body>
+</html>
